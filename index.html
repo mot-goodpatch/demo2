@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cut &amp; Stack</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Left: drop zone (36% width) -->
+  <div id="drop-zone">
+    <input type="file" id="file-input" accept="image/*" multiple>
+    <div id="drop-inner">
+      <div id="upload-icon">+</div>
+      <p class="drop-main">Upload image</p>
+      <p class="drop-sub">またはここにドロップ</p>
+    </div>
+    <div class="drop-active-hint">DROP</div>
+  </div>
+
+  <!-- Right: physics (64% width) -->
+  <div id="physics-zone">
+    <div id="canvas-container">
+      <div id="physics-header">
+        <div id="header-left">
+          <span id="date-label"></span>
+          <input type="text" id="name-input" placeholder="Your name">
+        </div>
+        <button id="share-btn">share</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="status" class="hidden"></div>
+
+  <div id="modal">
+    <div id="modal-bg"></div>
+    <div id="modal-box">
+      <img id="modal-img" src="" alt="">
+      <button id="modal-close">×</button>
+      <button id="modal-delete">Delete</button>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="segmentation.js"></script>
+  <script src="physics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
